@@ -12,20 +12,6 @@ const legible = (t: string) => { const s = (t ?? '').toLowerCase().replace(/_/g,
 const norm = (s: Solicitud): Solicitud => ({ ...s, tipo_solicitud: legible(s.tipo_solicitud), estado_nombre: legible(s.estado_nombre) });
 const normL = (l: Solicitud[]) => l.map(norm);
 
-/**
- * Cada cuenta ve su propia numeración (1, 2, 3…) y no el id global de la base de datos:
- * se numera por orden de creación dentro de la lista COMPLETA de esa cuenta.
- */
-const numerar = (l: Solicitud[]): Solicitud[] => {
-  const orden = [...l].sort((a, b) => a.id_solicitud - b.id_solicitud);
-  const conReceta = orden.filter(s => s.id_receta).sort((a, b) => a.id_receta! - b.id_receta!);
-  return l.map(s => ({
-    ...s,
-    numero: orden.findIndex(x => x.id_solicitud === s.id_solicitud) + 1,
-    numero_receta: s.id_receta ? conReceta.findIndex(x => x.id_receta === s.id_receta) + 1 : null,
-  }));
-};
-
 /** Un único servicio con todas las llamadas al backend (rutas tal cual los controladores Spring). */
 @Injectable({ providedIn: 'root' })
 export class ApiService {
@@ -110,35 +96,22 @@ export class ApiService {
   recetasDePaciente(idPaciente: number): Observable<Receta[]> {
     return this.http.get<Receta[]>(`${this.u}/recetas/paciente/${idPaciente}`).pipe(
       switchMap(l => l.length ? forkJoin(l.map(r => this.receta(r.id_receta))) : of([] as Receta[])),
-      map(l => {
-        const asc = [...l].sort((x, y) => x.id_receta - y.id_receta);
-        return l.map(r => ({ ...r, numero: asc.findIndex(x => x.id_receta === r.id_receta) + 1 }))
-          .sort((x, y) => y.id_receta - x.id_receta);
-      }),
+      map(l => l.sort((x, y) => y.id_receta - x.id_receta)),
     );
   }
   receta(id: number) { return this.http.get<Receta>(`${this.u}/recetas/${id}`); }
 
   // ----- Solicitudes -----
   solicitarNuevaReceta(id_medico: number, motivo: string, id_medicamentos: number[]) {
-    return this.http.post<Solicitud>(`${this.u}/solicitudes/nueva-receta`, { id_medico, motivo, id_medicamentos }).pipe(map(norm), switchMap(s => this.conNumero(s)));
+    return this.http.post<Solicitud>(`${this.u}/solicitudes/nueva-receta`, { id_medico, motivo, id_medicamentos }).pipe(map(norm));
   }
   solicitarRenovacion(id_receta: number, motivo: string) {
-    return this.http.post<Solicitud>(`${this.u}/solicitudes/renovacion`, { id_receta, motivo }).pipe(map(norm), switchMap(s => this.conNumero(s)));
+    return this.http.post<Solicitud>(`${this.u}/solicitudes/renovacion`, { id_receta, motivo }).pipe(map(norm));
   }
-  solicitudesDePaciente(idPaciente: number) {
-    return this.http.get<Solicitud[]>(`${this.u}/solicitudes/paciente/${idPaciente}`).pipe(map(l => numerar(normL(l))));
-  }
-  /** Se pide la lista completa para numerar bien; el filtro por estado se aplica aquí. */
+  solicitudesDePaciente(idPaciente: number) { return this.http.get<Solicitud[]>(`${this.u}/solicitudes/paciente/${idPaciente}`).pipe(map(normL)); }
   solicitudesDeMedico(idMedico: number, estado?: number) {
-    return this.http.get<Solicitud[]>(`${this.u}/solicitudes/medico/${idMedico}`).pipe(
-      map(l => numerar(normL(l))),
-      map(l => estado ? l.filter(s => s.estado_solicitud === estado) : l),
-    );
-  }
-  /** Una solicitud recién creada se muestra con el número que le toca a ese paciente. */
-  private conNumero(s: Solicitud) {
-    return this.solicitudesDePaciente(s.id_paciente).pipe(map(l => l.find(x => x.id_solicitud === s.id_solicitud) ?? s));
+    const q = estado ? `?estado=${estado}` : '';
+    return this.http.get<Solicitud[]>(`${this.u}/solicitudes/medico/${idMedico}${q}`).pipe(map(normL));
   }
   marcarEnRevision(idSolicitud: number) { return this.http.put<Solicitud>(`${this.u}/solicitudes/${idSolicitud}/revision`, {}).pipe(map(norm)); }
   aprobar(idSolicitud: number, detalles: ItemReceta[]) {

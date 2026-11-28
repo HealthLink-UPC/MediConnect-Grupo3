@@ -177,6 +177,7 @@ class FlujoCompletoTest {
                 "{\"id_paciente\":" + idPaciente2 + "," + nuevaSolicitud + "}", 200);
         int idSolicitud = campo(creada, "$.id_solicitud");
         assertEquals(idPaciente, campo(creada, "$.id_paciente"), "El paciente debe salir del token, no del cuerpo");
+        assertEquals(1, campo(creada, "$.numero"), "La primera solicitud del paciente se numera 1, sin importar el id global");
 
         // ---- US11 y US08
         mockMvc.perform(con(get("/solicitudes/paciente/" + idPaciente), tokenPaciente))
@@ -233,9 +234,10 @@ class FlujoCompletoTest {
                 .andExpect(jsonPath("$.estado_nombre").value("VIGENTE"));
 
         // ---- US12: rechazo con motivo obligatorio
-        int idSolicitud2 = campo(enviar(post("/solicitudes/nueva-receta"), tokenPaciente,
-                "{\"id_medico\":" + idMedico + ",\"motivo\":\"Se me acabó\",\"id_medicamentos\":[" + idMedicamento + "]}", 200),
-                "$.id_solicitud");
+        MvcResult creada2 = enviar(post("/solicitudes/nueva-receta"), tokenPaciente,
+                "{\"id_medico\":" + idMedico + ",\"motivo\":\"Se me acabó\",\"id_medicamentos\":[" + idMedicamento + "]}", 200);
+        int idSolicitud2 = campo(creada2, "$.id_solicitud");
+        assertEquals(2, campo(creada2, "$.numero"), "La segunda solicitud del mismo paciente se numera 2");
         enviar(put("/solicitudes/" + idSolicitud2 + "/rechazar"), tokenMedico, "{\"motivo_rechazo\":\"\"}", 400);
         enviar(put("/solicitudes/" + idSolicitud2 + "/rechazar"), tokenPaciente, "{\"motivo_rechazo\":\"No me corresponde\"}", 403);
         enviar(put("/solicitudes/" + idSolicitud2 + "/rechazar"), tokenMedico, "{\"motivo_rechazo\":\"Requiere control presencial\"}", 200);
@@ -277,6 +279,7 @@ class FlujoCompletoTest {
                 "{\"id_receta\":" + idReceta + ",\"motivo\":\"Me queda poco\"}", 200);
         int idRenovacion = campo(renovacion, "$.id_solicitud");
         assertEquals("RENOVACION", texto(renovacion, "$.tipo_solicitud"));
+        assertEquals(3, campo(renovacion, "$.numero"), "La renovación es la tercera solicitud del paciente");
         assertEquals(idReceta, campo(renovacion, "$.id_receta"));
         assertEquals(idMedico, campo(renovacion, "$.id_medico"));
         assertEquals(1, ((net.minidev.json.JSONArray) JsonPath.read(renovacion.getResponse().getContentAsString(), "$.medicamentos")).size());

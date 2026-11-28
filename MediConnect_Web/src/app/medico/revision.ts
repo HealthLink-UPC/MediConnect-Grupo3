@@ -154,7 +154,7 @@ export class MedicoRevision {
         this.fijar(sol);
         this.api.ficha(sol.id_paciente).subscribe({ next: fi => this.ficha.set(fi), error: () => {} });
         if (sol.estado_solicitud === 1) {
-          this.api.marcarEnRevision(sol.id_solicitud).subscribe({ next: n => this.fijar({ ...n, numero: sol.numero, numero_receta: sol.numero_receta }), error: e => this.error.set(mensajeError(e)) });
+          this.api.marcarEnRevision(sol.id_solicitud).subscribe({ next: n => this.fijar(n), error: e => this.error.set(mensajeError(e)) });
         }
         this.cargando.set(false);
       },

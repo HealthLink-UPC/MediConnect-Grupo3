@@ -65,7 +65,6 @@ export class PacienteSolicitudes {
     });
   }
   verReceta(id: number) {
-    const numero = this.abierta()?.numero_receta ?? undefined;
-    this.api.receta(id).subscribe({ next: r => { this.abierta.set(null); this.receta.set({ ...r, numero }); }, error: e => this.error.set(mensajeError(e)) });
+    this.api.receta(id).subscribe({ next: r => { this.abierta.set(null); this.receta.set(r); }, error: e => this.error.set(mensajeError(e)) });
   }
 }

@@ -8,7 +8,7 @@ import { chipSolicitud, fechaCorta } from '../core/util';
   template: `
     <div class="fondo-modal" (click)="cerrar.emit()">
       <div class="modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
-        <h2>Solicitud #{{ s().numero ?? s().id_solicitud }}</h2>
+        <h2>Solicitud #{{ s().numero }}</h2>
         <div style="text-align:center"><span class="chip {{ chip().clase }}">{{ chip().texto }}</span></div>
         <dl class="resumen">
           <div><dt>Tipo</dt><b>{{ s().tipo_solicitud }}</b></div>

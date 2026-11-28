@@ -55,6 +55,6 @@ export class MedicoRecetas {
     });
   }
   ver(s: Solicitud) {
-    this.api.receta(s.id_receta!).subscribe({ next: r => this.receta.set({ ...r, numero: s.numero_receta ?? undefined }), error: e => this.error.set(mensajeError(e)) });
+    this.api.receta(s.id_receta!).subscribe({ next: r => this.receta.set(r), error: e => this.error.set(mensajeError(e)) });
   }
 }

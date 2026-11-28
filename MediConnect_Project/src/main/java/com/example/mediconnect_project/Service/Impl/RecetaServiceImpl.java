@@ -166,6 +166,7 @@ public class RecetaServiceImpl implements RecetaService {
         RecetaDto dto = new RecetaDto();
 
         dto.setId_receta(receta.getId_receta());
+        dto.setNumero(repository.numero_de_receta(receta.getPaciente().getId_paciente(), receta.getId_receta()));
         dto.setFecha_emision(receta.getFecha_emision());
         dto.setFecha_vencimiento(receta.getFecha_vencimiento());
         dto.setCodigo_verificacion(receta.getCodigo_verificacion());
