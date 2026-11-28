@@ -58,6 +58,8 @@ textarea.input { resize: vertical; min-height: 84px; }
 /* ---------- tarjetas y tablas ---------- */
 .card { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 22px; }
 .card + .card { margin-top: 16px; }
+/* dentro de una fila (grid) las tarjetas van lado a lado: sin margen para que queden alineadas y del mismo alto */
+.grid-2 > .card + .card, .grid-3 > .card + .card, .grid-4 > .card + .card { margin-top: 0; }
 .grid-2 { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
 .grid-3 { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
 .grid-4 { display: grid; gap: 16px; grid-template-columns: repeat(4, 1fr); }
