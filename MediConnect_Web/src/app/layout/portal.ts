@@ -31,6 +31,10 @@ interface Enlace { ruta: string; texto: string; icono: string; }
           </div>
         </header>
         <main class="main"><router-outlet /></main>
+        <footer class="pie">
+          <span>© {{ anio }} MediConnect · Atención segura</span>
+          <span>Información clínica cifrada y confidencial</span>
+        </footer>
       </div>
     </div>
 
@@ -50,6 +54,7 @@ interface Enlace { ruta: string; texto: string; icono: string; }
 })
 export class PortalLayout {
   auth = inject(AuthService);
+  anio = new Date().getFullYear();
   nombre = computed(() => {
     const n = this.auth.sesion()?.nombre_usuario ?? '';
     return this.auth.esMedico() ? `Dr(a). ${n}` : n;
