@@ -18,7 +18,7 @@ interface Enlace { ruta: string; texto: string; icono: string; }
           @for (e of enlaces(); track e.ruta) {
             <a [routerLink]="e.ruta" routerLinkActive="activo"><span aria-hidden="true">{{ e.icono }}</span>{{ e.texto }}</a>
           }
-          <a (click)="auth.cerrar()" role="button" tabindex="0" (keydown.enter)="auth.cerrar()"><span aria-hidden="true">⎋</span>Cerrar sesión</a>
+          <a (click)="auth.pedirSalir()" role="button" tabindex="0" (keydown.enter)="auth.pedirSalir()"><span aria-hidden="true">⎋</span>Cerrar sesión</a>
         </nav>
         <div class="ayuda"><b>¿Necesitas ayuda?</b>Estamos disponibles de lunes a viernes, 8:00-18:00.</div>
       </aside>
@@ -33,6 +33,19 @@ interface Enlace { ruta: string; texto: string; icono: string; }
         <main class="main"><router-outlet /></main>
       </div>
     </div>
+
+    @if (auth.pidiendoSalir()) {
+      <div class="fondo-modal" (click)="auth.pidiendoSalir.set(false)" (keydown.escape)="auth.pidiendoSalir.set(false)">
+        <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="salir-titulo" (click)="$event.stopPropagation()">
+          <h2 id="salir-titulo">¿Cerrar sesión?</h2>
+          <p class="muted" style="text-align:center">Tendrás que ingresar de nuevo con tu correo y tu contraseña.</p>
+          <div class="acciones">
+            <button class="btn" (click)="auth.cerrar()">Sí, cerrar sesión</button>
+            <button class="btn sec" (click)="auth.pidiendoSalir.set(false)">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    }
   `,
 })
 export class PortalLayout {

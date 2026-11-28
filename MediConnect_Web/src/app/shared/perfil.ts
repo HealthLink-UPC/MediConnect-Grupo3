@@ -66,7 +66,7 @@ import { erroresPorCampo, fechaCorta, iniciales, mensajeError } from '../core/ut
         <p class="muted mt">Si das de baja tu cuenta ya no podrás ingresar. Tus datos se conservan para fines de trazabilidad clínica.</p>
         <div class="row mt">
           <button class="btn peligro" (click)="confirmando.set(true)">Dar de baja mi cuenta</button>
-          <button class="btn sec" (click)="auth.cerrar()">Cerrar sesión</button>
+          <button class="btn sec" (click)="auth.pedirSalir()">Cerrar sesión</button>
         </div>
       </div>
     } @else if (error()) { <div class="aviso error">{{ error() }}</div> }

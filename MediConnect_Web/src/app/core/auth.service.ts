@@ -15,6 +15,8 @@ export class AuthService {
   /** Inicio de sesión que espera el código de verificación enviado al correo. */
   readonly reto = signal<{ id: string; correo: string } | null>(null);
   readonly token = computed(() => this.sesion()?.token ?? null);
+  /** Muestra el aviso "¿Cerrar sesión?" antes de salir (lo dibuja el portal). */
+  readonly pidiendoSalir = signal(false);
 
   private leer(): Sesion | null {
     try {
@@ -40,7 +42,11 @@ export class AuthService {
     this.sesion.set(s);
   }
 
+  /** Pide confirmación antes de cerrar la sesión. */
+  pedirSalir() { this.pidiendoSalir.set(true); }
+
   cerrar(vencida = false) {
+    this.pidiendoSalir.set(false);
     this.reto.set(null);
     try { sessionStorage.removeItem(CLAVE); localStorage.removeItem(CLAVE); } catch { /* nada */ }
     this.sesion.set(null);
