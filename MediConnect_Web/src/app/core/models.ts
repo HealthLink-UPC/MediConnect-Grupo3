@@ -53,6 +53,9 @@ export interface Solicitud {
   nombre_medico: string;
   id_receta: number | null;
   medicamentos: MedicamentoSolicitado[];
+  /** Número de la solicitud entre las de su paciente (1, 2, 3…); lo calcula el backend y es igual para paciente y médico. */
+  numero: number;
+  numero_receta: number | null;
 }
 
 export interface DetalleReceta {
@@ -77,6 +80,8 @@ export interface Receta {
   id_medico: number;
   nombre_medico: string;
   detalles: DetalleReceta[];
+  /** Número de la receta entre las de su paciente (1, 2, 3…); lo calcula el backend y es igual para paciente y médico. */
+  numero: number;
 }
 
 export interface FichaClinica {

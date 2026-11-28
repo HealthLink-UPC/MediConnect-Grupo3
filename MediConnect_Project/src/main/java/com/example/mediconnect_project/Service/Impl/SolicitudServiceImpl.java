@@ -319,6 +319,7 @@ public class SolicitudServiceImpl implements SolicitudService {
         SolicitudDto dto = new SolicitudDto();
 
         dto.setId_solicitud(solicitud.getId_solicitud());
+        dto.setNumero(repository.numero_de_solicitud(solicitud.getPaciente().getId_paciente(), solicitud.getId_solicitud()));
         dto.setFecha_solicitud(solicitud.getFecha_solicitud());
         dto.setTipo_solicitud(solicitud.getTipo_solicitud());
         dto.setMotivo(solicitud.getMotivo());
@@ -334,6 +335,8 @@ public class SolicitudServiceImpl implements SolicitudService {
 
         if (solicitud.getReceta() != null) {
             dto.setId_receta(solicitud.getReceta().getId_receta());
+            dto.setNumero_receta(recetaRepository.numero_de_receta(
+                    solicitud.getPaciente().getId_paciente(), solicitud.getReceta().getId_receta()));
         }
 
         List<MedicamentoSolicitadoDto> medicamentos = new ArrayList<>();

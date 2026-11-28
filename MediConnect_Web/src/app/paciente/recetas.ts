@@ -34,7 +34,7 @@ import { RecetaModal } from '../shared/receta-modal';
         <tbody>
           @for (r of filtradas(); track r.id_receta) {
             <tr class="click" (click)="abierta.set(r)">
-              <td>#{{ r.id_receta }}</td><td>{{ nombres(r) }}</td><td>{{ r.nombre_medico }}</td>
+              <td>#{{ r.numero }}</td><td>{{ nombres(r) }}</td><td>{{ r.nombre_medico }}</td>
               <td>{{ f(r.fecha_emision) }}</td><td>{{ f(r.fecha_vencimiento) }}</td>
               <td><span class="chip {{ chip(r).clase }}">{{ chip(r).texto }}</span></td>
             </tr>

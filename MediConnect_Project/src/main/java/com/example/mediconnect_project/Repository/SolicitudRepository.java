@@ -17,6 +17,10 @@ public interface SolicitudRepository extends JpaRepository<SolicitudEntity, Long
     boolean existe_solicitud_abierta_para_receta(@Param("idReceta") Long idReceta, @Param("tipo") String tipo,
                                                  @Param("estados") Collection<Integer> estados);
 
+    // Posición de la solicitud entre las de su paciente (por orden de creación): 1, 2, 3…
+    @Query("SELECT COUNT(s) FROM SolicitudEntity s WHERE s.paciente.id_paciente = :idPaciente AND s.id_solicitud <= :idSolicitud")
+    long numero_de_solicitud(@Param("idPaciente") Long idPaciente, @Param("idSolicitud") Long idSolicitud);
+
     @Query("SELECT s FROM SolicitudEntity s WHERE s.paciente.id_paciente = :idPaciente "
             + "ORDER BY s.fecha_solicitud DESC, s.id_solicitud DESC")
     List<SolicitudEntity> listar_por_paciente(@Param("idPaciente") Long idPaciente);

@@ -1,14 +1,16 @@
 import { Component, input, output } from '@angular/core';
 import { Receta } from '../core/models';
+import { Icono } from './icono';
 import { chipReceta, diasParaVencer, fechaCorta } from '../core/util';
 
 /** Detalle de receta (Fig. 79 / 98): medicamentos, dosis, vigencia y código de verificación. */
 @Component({
   selector: 'app-receta-modal',
+  imports: [Icono],
   template: `
     <div class="fondo-modal" (click)="cerrar.emit()">
       <div class="modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
-        <h2>Receta #{{ r().id_receta }}</h2>
+        <h2>Receta #{{ r().numero }}</h2>
         <div class="row between wrap" style="justify-content:center">
           <span class="chip {{ chip().clase }}">{{ chip().texto }}</span>
         </div>
@@ -23,7 +25,7 @@ import { chipReceta, diasParaVencer, fechaCorta } from '../core/util';
         <h3>Medicamentos</h3>
         @for (d of r().detalles; track d.id_tratamiento) {
           <div class="item-med">
-            <span class="icono-pastilla">💊</span>
+            <span class="icono-pastilla"><app-icono nombre="pastilla" /></span>
             <div style="flex:1"><b>{{ d.nombre_medicamento }} {{ d.concentracion }}</b>
               <div class="muted">{{ d.dosis }} · {{ d.frecuencia }}</div>
               <div class="muted small">Del {{ f(d.fecha_inicio) }} al {{ f(d.fecha_fin) }}</div></div>

@@ -35,7 +35,7 @@ import { SolicitudModal } from '../shared/solicitud-modal';
         <tbody>
           @for (s of filtradas(); track s.id_solicitud) {
             <tr class="click" (click)="abierta.set(s)">
-              <td>#{{ s.id_solicitud }}</td><td>{{ s.tipo_solicitud }}</td><td>{{ s.nombre_medico }}</td><td>{{ f(s.fecha_solicitud) }}</td>
+              <td>#{{ s.numero }}</td><td>{{ s.tipo_solicitud }}</td><td>{{ s.nombre_medico }}</td><td>{{ f(s.fecha_solicitud) }}</td>
               <td><span class="chip {{ chip(s).clase }}">{{ chip(s).texto }}</span></td>
             </tr>
           }
