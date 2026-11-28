@@ -53,7 +53,7 @@ import { chipReceta, chipSolicitud, diasParaVencer, fechaCorta, mensajeError, no
           @for (s of solicitudes().slice(0, 4); track s.id_solicitud) {
             <div class="item-med">
               <span class="icono-pastilla">▤</span>
-              <div style="flex:1"><b>#{{ s.id_solicitud }} · {{ s.tipo_solicitud }}</b>
+              <div style="flex:1"><b>#{{ s.numero }} · {{ s.tipo_solicitud }}</b>
                 <div class="muted small">{{ s.nombre_medico }} · {{ f(s.fecha_solicitud) }}</div></div>
               <span class="chip {{ chipS(s).clase }}">{{ chipS(s).texto }}</span>
             </div>

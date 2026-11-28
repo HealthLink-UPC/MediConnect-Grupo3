@@ -8,7 +8,7 @@ import { chipReceta, diasParaVencer, fechaCorta } from '../core/util';
   template: `
     <div class="fondo-modal" (click)="cerrar.emit()">
       <div class="modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
-        <h2>Receta #{{ r().id_receta }}</h2>
+        <h2>Receta #{{ r().numero ?? r().id_receta }}</h2>
         <div class="row between wrap" style="justify-content:center">
           <span class="chip {{ chip().clase }}">{{ chip().texto }}</span>
         </div>

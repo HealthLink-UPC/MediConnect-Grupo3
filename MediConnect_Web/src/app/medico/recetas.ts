@@ -25,7 +25,7 @@ import { RecetaModal } from '../shared/receta-modal';
         <tbody>
           @for (s of filtradas(); track s.id_solicitud) {
             <tr class="click" (click)="ver(s)">
-              <td>#{{ s.id_receta }}</td><td><b>{{ s.nombre_paciente }}</b></td><td>#{{ s.id_solicitud }} · {{ s.tipo_solicitud }}</td>
+              <td>#{{ s.numero_receta }}</td><td><b>{{ s.nombre_paciente }}</b></td><td>#{{ s.numero }} · {{ s.tipo_solicitud }}</td>
               <td>{{ f(s.fecha_solicitud) }}</td><td style="text-align:right"><span class="btn sec peq">Ver receta</span></td>
             </tr>
           }
@@ -55,6 +55,6 @@ export class MedicoRecetas {
     });
   }
   ver(s: Solicitud) {
-    this.api.receta(s.id_receta!).subscribe({ next: r => this.receta.set(r), error: e => this.error.set(mensajeError(e)) });
+    this.api.receta(s.id_receta!).subscribe({ next: r => this.receta.set({ ...r, numero: s.numero_receta ?? undefined }), error: e => this.error.set(mensajeError(e)) });
   }
 }

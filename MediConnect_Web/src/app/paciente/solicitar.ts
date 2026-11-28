@@ -33,7 +33,7 @@ import { chipReceta, fechaCorta, mensajeError, nombreDeMedicamentos } from '../c
             <select id="rec" name="rec" class="input" [(ngModel)]="idReceta">
               <option [ngValue]="null">Selecciona una receta…</option>
               @for (r of recetas(); track r.id_receta) {
-                <option [ngValue]="r.id_receta">#{{ r.id_receta }} · {{ nombres(r) }} ({{ chip(r).texto }}, vence {{ f(r.fecha_vencimiento) }})</option>
+                <option [ngValue]="r.id_receta">#{{ r.numero }} · {{ nombres(r) }} ({{ chip(r).texto }}, vence {{ f(r.fecha_vencimiento) }})</option>
               }
             </select>
           }
@@ -68,7 +68,7 @@ import { chipReceta, fechaCorta, mensajeError, nombreDeMedicamentos } from '../c
     @if (enviada(); as s) {
       <div class="fondo-modal"><div class="modal" role="dialog" aria-modal="true">
         <h2>Solicitud enviada</h2>
-        <p class="muted" style="text-align:center">Tu solicitud #{{ s.id_solicitud }} fue enviada a {{ s.nombre_medico }}.</p>
+        <p class="muted" style="text-align:center">Tu solicitud #{{ s.numero }} fue enviada a {{ s.nombre_medico }}.</p>
         <dl class="resumen">
           <div><dt>Tipo</dt><b>{{ s.tipo_solicitud }}</b></div>
           <div><dt>Estado</dt><b>{{ s.estado_nombre }}</b></div>

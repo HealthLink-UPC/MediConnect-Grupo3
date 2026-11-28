@@ -53,6 +53,9 @@ export interface Solicitud {
   nombre_medico: string;
   id_receta: number | null;
   medicamentos: MedicamentoSolicitado[];
+  /** Número que ve la cuenta (1, 2, 3…), calculado en el front; el id real de la BD no se muestra. */
+  numero?: number;
+  numero_receta?: number | null;
 }
 
 export interface DetalleReceta {
@@ -77,6 +80,8 @@ export interface Receta {
   id_medico: number;
   nombre_medico: string;
   detalles: DetalleReceta[];
+  /** Número que ve la cuenta (1, 2, 3…); el id real de la BD no se muestra. */
+  numero?: number;
 }
 
 export interface FichaClinica {

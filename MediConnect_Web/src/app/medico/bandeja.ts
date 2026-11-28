@@ -41,7 +41,7 @@ import { chipSolicitud, fechaCorta, mensajeError } from '../core/util';
         <tbody>
           @for (s of filtradas(); track s.id_solicitud) {
             <tr class="click" (click)="abrir(s)">
-              <td>#{{ s.id_solicitud }}</td>
+              <td>#{{ s.numero }}</td>
               <td><b>{{ s.nombre_paciente }}</b></td>
               <td>{{ s.tipo_solicitud }}</td>
               <td class="muted">{{ meds(s) }}</td>

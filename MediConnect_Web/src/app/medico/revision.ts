@@ -23,7 +23,7 @@ const enDias = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n)
     @else if (error() && !s()) { <div class="aviso error mt">{{ error() }}</div> }
     @else if (s(); as sol) {
       <div class="pagina-cab mt">
-        <div class="eyebrow">Solicitud #{{ sol.id_solicitud }} · {{ sol.tipo_solicitud }}</div>
+        <div class="eyebrow">Solicitud #{{ sol.numero }} · {{ sol.tipo_solicitud }}</div>
         <div class="row wrap"><h1>Revisión de solicitud</h1><span class="chip {{ chip(sol).clase }}">{{ chip(sol).texto }}</span></div>
         <p>Recibida el {{ f(sol.fecha_solicitud) }}</p>
       </div>
@@ -112,7 +112,7 @@ const enDias = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n)
       <div class="fondo-modal"><div class="modal" role="dialog" aria-modal="true">
         <h2>Receta emitida</h2>
         <div class="exito" style="margin:14px 0"><div class="tic">✓</div>
-          <p>La receta <b>#{{ r.id_receta }}</b> fue emitida correctamente.</p></div>
+          <p>La receta fue emitida correctamente.</p></div>
         <dl class="resumen">
           <div><dt>Paciente</dt><b>{{ r.nombre_paciente }}</b></div>
           <div><dt>Vence</dt><b>{{ f(r.fecha_vencimiento) }}</b></div>
@@ -154,7 +154,7 @@ export class MedicoRevision {
         this.fijar(sol);
         this.api.ficha(sol.id_paciente).subscribe({ next: fi => this.ficha.set(fi), error: () => {} });
         if (sol.estado_solicitud === 1) {
-          this.api.marcarEnRevision(sol.id_solicitud).subscribe({ next: n => this.fijar(n), error: e => this.error.set(mensajeError(e)) });
+          this.api.marcarEnRevision(sol.id_solicitud).subscribe({ next: n => this.fijar({ ...n, numero: sol.numero, numero_receta: sol.numero_receta }), error: e => this.error.set(mensajeError(e)) });
         }
         this.cargando.set(false);
       },

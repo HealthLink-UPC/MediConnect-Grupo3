@@ -19,7 +19,7 @@ import { RecetaModal } from '../shared/receta-modal';
         @for (r of recetas(); track r.id_receta) {
           <div class="item-med" style="cursor:pointer" (click)="abierta.set(r)">
             <span class="icono-pastilla">💊</span>
-            <div style="flex:1"><b>#{{ r.id_receta }} · {{ nombres(r) }}</b><div class="muted small">Emitida el {{ f(r.fecha_emision) }} por {{ r.nombre_medico }}</div></div>
+            <div style="flex:1"><b>#{{ r.numero }} · {{ nombres(r) }}</b><div class="muted small">Emitida el {{ f(r.fecha_emision) }} por {{ r.nombre_medico }}</div></div>
             <span class="chip {{ chip(r).clase }}">{{ chip(r).texto }}</span>
           </div>
         } @empty { <p class="muted mt">Sin recetas todavía.</p> }
@@ -30,7 +30,7 @@ import { RecetaModal } from '../shared/receta-modal';
         @for (s of solicitudes(); track s.id_solicitud) {
           <div class="item-med">
             <span class="icono-pastilla">▤</span>
-            <div style="flex:1"><b>#{{ s.id_solicitud }} · {{ s.tipo_solicitud }}</b>
+            <div style="flex:1"><b>#{{ s.numero }} · {{ s.tipo_solicitud }}</b>
               <div class="muted small">{{ f(s.fecha_solicitud) }} · {{ s.nombre_medico }}
                 @if (s.estado_solicitud === 4 && s.motivo_estado) { · Motivo: {{ s.motivo_estado }} }</div></div>
             <span class="chip {{ chipS(s).clase }}">{{ chipS(s).texto }}</span>
