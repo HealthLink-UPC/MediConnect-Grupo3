@@ -2,23 +2,24 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../core/auth.service';
 import { iniciales } from '../core/util';
+import { Icono, NombreIcono } from '../shared/icono';
 
-interface Enlace { ruta: string; texto: string; icono: string; }
+interface Enlace { ruta: string; texto: string; icono: NombreIcono; }
 
 /** Barra lateral azul + cabecera. Menú por rol según el informe (4.2.3). */
 @Component({
   selector: 'app-portal',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icono],
   template: `
     <div class="portal">
       <aside class="lateral">
         <div class="auth-logo"><img src="img/favicon.png" alt=""> MediConnect</div>
-        <span class="badge-portal">{{ auth.esMedico() ? '🩺 Portal Médico' : '🩺 Portal Paciente' }}</span>
+        <span class="badge-portal"><app-icono [nombre]="auth.esMedico() ? 'estetoscopio' : 'pulso'" [tam]="16" />{{ auth.esMedico() ? 'Portal Médico' : 'Portal Paciente' }}</span>
         <nav aria-label="Navegación principal">
           @for (e of enlaces(); track e.ruta) {
-            <a [routerLink]="e.ruta" routerLinkActive="activo"><span aria-hidden="true">{{ e.icono }}</span>{{ e.texto }}</a>
+            <a [routerLink]="e.ruta" routerLinkActive="activo"><app-icono [nombre]="e.icono" />{{ e.texto }}</a>
           }
-          <a (click)="auth.pedirSalir()" role="button" tabindex="0" (keydown.enter)="auth.pedirSalir()"><span aria-hidden="true">⎋</span>Cerrar sesión</a>
+          <a (click)="auth.pedirSalir()" role="button" tabindex="0" (keydown.enter)="auth.pedirSalir()"><app-icono nombre="salir" />Cerrar sesión</a>
         </nav>
         <div class="ayuda"><b>¿Necesitas ayuda?</b>Estamos disponibles de lunes a viernes, 8:00-18:00.</div>
       </aside>
@@ -62,17 +63,17 @@ export class PortalLayout {
   ini = computed(() => iniciales(this.auth.sesion()?.nombre_usuario ?? ''));
   enlaces = computed<Enlace[]>(() => this.auth.esMedico()
     ? [
-        { ruta: '/medico/bandeja', texto: 'Bandeja', icono: '▤' },
-        { ruta: '/medico/pacientes', texto: 'Pacientes', icono: '☺' },
-        { ruta: '/medico/recetas', texto: 'Recetas emitidas', icono: '▧' },
-        { ruta: '/medico/catalogo', texto: 'Catálogo', icono: '☰' },
-        { ruta: '/medico/perfil', texto: 'Mi perfil', icono: '✚' },
+        { ruta: '/medico/bandeja', texto: 'Bandeja', icono: 'bandeja' },
+        { ruta: '/medico/pacientes', texto: 'Pacientes', icono: 'pacientes' },
+        { ruta: '/medico/recetas', texto: 'Recetas emitidas', icono: 'emitidas' },
+        { ruta: '/medico/catalogo', texto: 'Catálogo', icono: 'catalogo' },
+        { ruta: '/medico/perfil', texto: 'Mi perfil', icono: 'usuario' },
       ]
     : [
-        { ruta: '/paciente/inicio', texto: 'Inicio', icono: '⌂' },
-        { ruta: '/paciente/recetas', texto: 'Mis recetas', icono: '▧' },
-        { ruta: '/paciente/solicitudes', texto: 'Solicitudes', icono: '▤' },
-        { ruta: '/paciente/historial', texto: 'Mi historial', icono: '◷' },
-        { ruta: '/paciente/perfil', texto: 'Mi perfil', icono: '☺' },
+        { ruta: '/paciente/inicio', texto: 'Inicio', icono: 'inicio' },
+        { ruta: '/paciente/recetas', texto: 'Mis recetas', icono: 'recetas' },
+        { ruta: '/paciente/solicitudes', texto: 'Solicitudes', icono: 'solicitudes' },
+        { ruta: '/paciente/historial', texto: 'Mi historial', icono: 'historial' },
+        { ruta: '/paciente/perfil', texto: 'Mi perfil', icono: 'usuario' },
       ]);
 }

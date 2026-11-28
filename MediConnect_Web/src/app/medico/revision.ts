@@ -5,6 +5,7 @@ import { ApiService } from '../core/api.service';
 import { AuthService } from '../core/auth.service';
 import { FichaClinica, Receta, Solicitud } from '../core/models';
 import { aISO, chipSolicitud, fechaCorta, hoyISO, iniciales, mensajeError } from '../core/util';
+import { Icono } from '../shared/icono';
 
 interface Linea { id_medicamento: number; nombre: string; dosis: string; frecuencia: string; fecha_inicio: string; fecha_fin: string; }
 
@@ -16,7 +17,7 @@ const enDias = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n)
  */
 @Component({
   selector: 'app-medico-revision',
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, Icono],
   template: `
     <a routerLink="/medico/bandeja" class="small">← Volver a la bandeja</a>
     @if (cargando()) { <p class="muted mt">Cargando…</p> }
@@ -48,7 +49,7 @@ const enDias = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n)
         <div>
           @for (l of lineas(); track l.id_medicamento) {
             <section class="card">
-              <div class="row"><span class="icono-pastilla">💊</span><h3>{{ l.nombre }}</h3></div>
+              <div class="row"><span class="icono-pastilla"><app-icono nombre="pastilla" /></span><h3>{{ l.nombre }}</h3></div>
               <div class="fila mt">
                 <div><label class="lbl">Dosis</label><input class="input" [name]="'d' + l.id_medicamento" [(ngModel)]="l.dosis" [disabled]="!editable()" placeholder="1 comprimido"></div>
                 <div><label class="lbl">Frecuencia</label><input class="input" [name]="'f' + l.id_medicamento" [(ngModel)]="l.frecuencia" [disabled]="!editable()" placeholder="cada 24 horas"></div>
@@ -111,7 +112,7 @@ const enDias = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n)
     @if (emitida(); as r) {
       <div class="fondo-modal"><div class="modal" role="dialog" aria-modal="true">
         <h2>Receta emitida</h2>
-        <div class="exito" style="margin:14px 0"><div class="tic">✓</div>
+        <div class="exito" style="margin:14px 0"><div class="tic"><app-icono nombre="check" [tam]="38" /></div>
           <p>La receta fue emitida correctamente.</p></div>
         <dl class="resumen">
           <div><dt>Paciente</dt><b>{{ r.nombre_paciente }}</b></div>

@@ -6,13 +6,14 @@ import { AuthService } from '../core/auth.service';
 import { Sesion } from '../core/models';
 import { erroresPorCampo, hoyISO, mensajeError } from '../core/util';
 import { AuthMarco } from './auth-marco';
+import { Icono } from '../shared/icono';
 
 type Paso = 'rol' | 'form' | 'listo';
 
 /** Selección de rol (Fig. 67) → registro de paciente / médico (Figs. 68–69) → cuenta creada (Fig. 90). */
 @Component({
   selector: 'app-registro',
-  imports: [FormsModule, RouterLink, AuthMarco],
+  imports: [FormsModule, RouterLink, AuthMarco, Icono],
   template: `
     <app-auth-marco [titulo]="rol() === 'MEDICO' ? 'Tu práctica clínica, conectada y segura.' : 'Tus recetas, más simples y siempre acompañadas.'"
       [texto]="rol() === 'MEDICO' ? 'Gestiona pacientes, revisa antecedentes y emite renovaciones con trazabilidad profesional.' : 'Renueva tratamientos habituales y recibe seguimiento clínico sin traslados innecesarios.'">
@@ -87,7 +88,7 @@ type Paso = 'rol' | 'form' | 'listo';
           <h1>¡Cuenta creada!</h1>
           <p class="muted">Tu registro se completó correctamente.</p>
           <div class="exito">
-            <div class="tic">✓</div>
+            <div class="tic"><app-icono nombre="check" [tam]="38" /></div>
             <h3>Bienvenido/a, {{ rol() === 'MEDICO' ? 'Dr(a). ' : '' }}{{ f.nombre_usuario }}</h3>
             <p style="margin-top:10px">Tu cuenta con el correo <b>{{ f.correo_usuario }}</b> ya está activa.</p>
           </div>
